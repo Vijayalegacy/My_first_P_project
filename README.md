@@ -3,7 +3,7 @@
 <!-- Dynamic Typing Banner (renders automatically on GitHub) -->
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=3000&pause=1000&color=FF4B4B&center=true&vCenter=true&width=600&lines=%F0%9F%8E%AF+Guess+the+Number;Built+with+Python+%26+Streamlit;Powered+by+Binary+Search+Math!" alt="Guess the Number Banner" />
 
-# 🎯 Guess the Number
+#  Guess the Number
 
 **An interactive, range-customizable number guessing web app built with Python and Streamlit — featuring binary-search-calibrated attempt limits and hot/cold proximity hints.**
 
@@ -32,9 +32,17 @@
 
 ```mermaid
 flowchart TD
-    A["🎯 Start App"] --> B["Set Lower & Upper Bounds"]
-    B --> C{"Lower < Upper?"}
-    C -- No --> D["⚠️ Show Error"] --> B
-    C -- Yes --> E["Pick Random Secret & Compute max_chances = round(log2(range))"]
-    E --> F["
-
+    A["Start App"] --> B["Set Lower and Upper Bounds"]
+    B --> C{"Lower less than upper?"}
+    C -- "No" --> D["Show Error"] --> B
+    C -- "Yes" --> E["Pick Secret and Compute max_chances"]
+    E --> F["Enter Guess"]
+    F --> G{"Guess equals secret?"}
+    G -- "Yes" --> H["You Win and Show Balloons"]
+    G -- "No" --> I["Show High/Low and Hot/Cold Hint"]
+    I --> J{"Attempts used up?"}
+    J -- "Yes" --> K["Reveal Secret and Game Over"]
+    J -- "No" --> F
+    H --> L["Play Again / Reset"]
+    K --> L
+```
