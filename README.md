@@ -14,3 +14,15 @@
 </p>
 
 </div>
+---
+
+## ✨ Features
+
+- **Custom Range Selection** — Choose any integer `Lower Bound` and `Upper Bound` (with validation ensuring `upper > lower`).
+- **Smart Attempt Limit** — Calculates the fair maximum number of guesses using binary-search logarithm math:
+  $$\text{max\_chances} = \operatorname{round}\!\big(\log_2(\text{upper} - \text{lower} + 1)\big)$$
+- **Hot & Cold Proximity Hints** — Tells you whether you guessed too high or too low, plus distance alerts:
+  - 🔥 **Very Close:** within `3` of the secret number
+  - ❄️ **Very Far Away:** `20` or more away from the secret number
+- **Stateful Gameplay** — Uses `st.session_state` to track the secret number, bounds, attempt counter, and win/loss state across reruns.
+- **Instant Replay & Celebration** — Triggers `st.balloons()` on victory and includes a one-click **Play Again / Reset** button.
