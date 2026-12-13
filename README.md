@@ -26,3 +26,15 @@
   - ❄️ **Very Far Away:** `20` or more away from the secret number
 - **Stateful Gameplay** — Uses `st.session_state` to track the secret number, bounds, attempt counter, and win/loss state across reruns.
 - **Instant Replay & Celebration** — Triggers `st.balloons()` on victory and includes a one-click **Play Again / Reset** button.
+---
+
+## 🧠 How the Game Works
+
+```mermaid
+flowchart TD
+    A["🎯 Start App"] --> B["Set Lower & Upper Bounds"]
+    B --> C{"Lower < Upper?"}
+    C -- No --> D["⚠️ Show Error"] --> B
+    C -- Yes --> E["Pick Random Secret & Compute max_chances = round(log2(range))"]
+    E --> F["
+
